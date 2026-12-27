@@ -1,6 +1,6 @@
 # Software Requirements and Use Cases
 
-## Your Project Title: CSAssist
+## CSAssist
 --------
 Prepared by:
 
@@ -24,9 +24,7 @@ Prepared by:
   - [2.2 User Stories](#22-user-stories)
   - [2.3 Use Cases](#23-use-cases)
 - [3. User Interface](#3-user-interface)
-- [4. Product Backlog](#4-product-backlog)
 - [4. References](#4-references)
-- [Appendix: Grading Rubric](#appendix-grading-rubric)
 
 <a name="revision-history"> </a>
 
@@ -46,7 +44,7 @@ The software being developed is a web application for Computer Science departmen
 introductory level courses and lab sections. This product aims to eliminate the manual process of applying and processing for an SA position.
 In this web application students who are interested in SA positions will create accounts and enter their contact
 information as well as their course preferences for student assistantships. In addition, instructors will be able to choose their student assistants among the students who are
-interested in their courses. The web application can be accessed from anywhere at anytime using any device. The application's benefits include:  
+interested in their courses. The web application can be accessed from anywhere at anytime using any device. The application's benefits include:
 - Secured login system
 - Look at open SA positions
 - Students can apply for open SA positions
@@ -65,7 +63,7 @@ The application can simplify the process for students and professors.
 
 - The customers for this product are the undergraduate students who are interested in being an SA for a course.
 
-- The stakeholder is the Computer Science department at WPI, who want to make the process for recruiting student assistants easier 
+- The stakeholder is the Computer Science department at WPI, who want to make the process for recruiting student assistants easier
 
 - The users of the software are the students who are interested in being a student assistant, and the instructor that want to create applications for their courses, and accept students to be a student assistant
 
@@ -78,7 +76,7 @@ The application can simplify the process for students and professors.
 4. **Professor Profile:** As a Professor, I want to be able to create my profile so that the student can see my information
 5. **View Open SA Positions:** As a Student, I want to view all open SA positions so that I decide which ones I am interested in
 6. **View SA Position Details:** As a Student, I want to view all the details of every open SA position so that I know if I can meet the qualifications
-7. **View SA Position Recommendations:** As a Student, I want to be recommended SA positions that match my profile 
+7. **View SA Position Recommendations:** As a Student, I want to be recommended SA positions that match my profile
 8. **Apply For SA Position:** As a Student, I want to apply for the open SA positions
 9. **Create Course:** As a Professor, I want to create course sections so that students can view the course information
 10. **Create SA Positions:** As a Professor, I want to create SA positions for a particular course so that students can apply for a particular course
@@ -103,7 +101,7 @@ Actors Involved:
 | Flow of events             | 1. The student visits the login page.<br/> 2. The system prompts the user to enter their username and password.<br/> 3. The user submits their username and password into the page.<br/> 4. The system logs into the account associated with that username and password. |
 | Alternative flow of events | 1. In step 2, the student can instead choose to login to their account using the Azure Single Sign on service.<br/> 2. In step 4, the student can fail to log into the account if the account does not exist, or the wrong password is entered<br/>3. The user can leave the page at any time during step 2.                                      |
 | Iteration #                | 1                                                                                                                                                                                                                                                                                                              |
-<!------------------------------------------------------------------------>
+
 | Use case # 2               |                                                                                                                                                                                                                                                                                                                  |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                       | Professor Login                                                                                                                                                                                                                                                                                            |
@@ -113,7 +111,7 @@ Actors Involved:
 | Flow of events             | 1. The professor visits the login page.<br/> 2. The system prompts the user to enter their username and password.<br/> 3. The user submits their username and password into the page.<br/> 4. The system logs into the account associated with that username and password. |
 | Alternative flow of events | 1. In step 2, the professor can instead choose to login to their account using the Azure Single Sign on service.<br/> 2. In step 4, the professor can fail to log into the account if the account does not exist, or the wrong password is entered<br/>3. The user can leave the page at any time during step 2.                                     |
 | Iteration #                | 1                                                                                                                                                                                                                                                                                                              |
-<!------------------------------------------------------------------------>
+
 | Use case # 3               |                                                                                                                                                                                                                                                                                                                  |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                       | Create Student Profile                                                                                                                                                                                                                                                                                            |
@@ -123,7 +121,7 @@ Actors Involved:
 | Flow of events             | 1. The student visits the create account page.<br/> 2. The system prompts the student to enter their username, password, name, WPI ID, email, and phone number. It also will ask for students to enter their major, cumulative GPA, and expected graduation date, and previous SA positions served.<br/> 3. The user submits their information into the page.<br/> 4. The system creates an account, which contains the provided information. |
 | Alternative flow of events | 1. In step 3, the page will show an error and not submit if any fields are not filled out.<br/> 2. The user can leave the page at any time during step 2.                                     |
 | Iteration #                | 1                                                                                                                                                                                                                                                                                                              |
-<!------------------------------------------------------------------------>
+
 | Use case #4|                                                                                                                                                                                                                                                                                                                |
 |----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Name                       | Create Professor Profile                                                                                                                                                                                                                                                                                            |
@@ -133,7 +131,7 @@ Actors Involved:
 | Flow of events             | 1. The professor visits the create account page.<br/> 2. The system prompts the professor to enter their username, password, name, WPI ID, email, and phone number.<br/> 3. The user submits their information into the page.<br/> 4. The system creates an account, which contains the provided information. |
 | Alternative flow of events | 1. In step 3, the page will show an error and not submit if any fields are not filled out.<br/> 2. The user can leave the page at any time during step 2.                                     |
 | Iteration #                | 1                                                                                                                                                                                                                                                                                                              |
-<!------------------------------------------------------------------------>
+
 | Use case # 5      |   |
 | ------------------ |--|
 | Name              | View open SA Positions     |
@@ -143,8 +141,8 @@ Actors Involved:
 | Flow of events |  1. The student logs in to their account<br>2. The student selects the button View Open SA Positions<br>  3. The System gets the open SA Position from the database<br>4. The System displays a list of open SA positions|
 | Alternative flow of events    |1. The Student is not logged in to an account: They will be redirected to the sign in page and a message will flash saying "Please log in to access this page"<br>2. No SA Positions are open: A message will flash saying "No open positions found"<br>3. There is an error fetching the data from the db: A message will flash saying "Error gathering information, please try again" |
 | Iteration #         | 2  |
-                                                                        
-<!------------------------------------------------------------------------->
+
+
 | Use case # 6      |   |
 | ------------------ |--|
 | Name              | View Details of SA Positon  |
@@ -155,7 +153,7 @@ Actors Involved:
 | Alternative flow of events    |1. The Student is not logged in to an account: They will be redirected to the sign in page and a message will flash saying "Please log in to access this page"<br>2. No SA Positions are open: A message will flash saying "No open positions found"<br>3. There is an error fetching the data from the db: A message will flash saying "Error gathering information, please try again"<br>4. The student selects to view the details of a positon but it is no longer found in the db: Flash error saying "Position not found" |
 | Iteration #         | 2  |
 
-<!------------------------------------------------------------------------->
+
 | Use case # 7      |   |
 | ------------------ |--|
 | Name              | View Recommended Positions  |
@@ -166,7 +164,7 @@ Actors Involved:
 | Alternative flow of events    | 1. The Student is not logged in to an account: They will be redirected to the sign in page and a message will flash saying "Please log in to access this page"<br>2. No SA Positions are open: A message will flash saying "No open positions found"<br>3. There is an error fetching the data from the db: A message will flash saying "Error gathering information, please try again"<br>4. The student is not recommeneded for any positions, The sections in recommended will say "no positions found"  |
 | Iteration #         | 3  |
 
-<!------------------------------------------------------------------------->
+
 | Use case # 8      |   |
 | ------------------ |--|
 | Name              | Apply for SA Positions |
@@ -241,28 +239,28 @@ Actors Involved:
 
 ----
 # 3. User Interface
-  
+
 #### Create Student Profile Page
   <kbd>
       <img src="images/CreateStudent1.png">
   </kbd>
 
 #### Student Sign In Page
-  <kbd>      
+  <kbd>
       <img src="images/StudentSignIn1.png">
   </kbd>
 
 #### Create Instructor Profile Page
-  <kbd>      
+  <kbd>
       <img src="images/CreateInstructor1.png">
   </kbd>
 
 #### Instructor Sign In Page
-  <kbd>      
+  <kbd>
       <img src="images/InstructorSignIn1.png">
   </kbd>
 
-#### Add Course Sections  
+#### Add Course Sections
   <kbd>
       <img src="images/AddCourseSections.png"  border="2">
   </kbd>
@@ -279,8 +277,8 @@ Actors Involved:
 
  #### View SA Applications Status
   <kbd>
-      <img src="images/CS3733_TeamProject1_6&7student.png"  border="2">
-  </kbd> 
+      <img src="images/CS3733_TeamProject1_6%267student.png"  border="2">
+  </kbd>
 
 #### Create SA Position
   <kbd>
@@ -297,17 +295,10 @@ Actors Involved:
       <img src="images/ViewStudentQualifications.png"  border="2">
   </kbd>
 
-      
-
-  
-  
-----
-# 4. Product Backlog
-https://github.com/WPI-CS3733-2024B/termproject-alpha/issues
 
 ----
-# 5. References
+# 4. References
 
-- The Collaborative Interface Design Tool. Figma. (n.d.). https://www.figma.com/ 
+- The Collaborative Interface Design Tool. Figma. (n.d.). https://www.figma.com/
 
 ----

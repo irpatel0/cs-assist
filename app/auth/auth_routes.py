@@ -1,22 +1,39 @@
-from flask import render_template, flash, redirect, url_for, request, Flask, session
+import identity.web
+import sqlalchemy as sqla
+from flask import abort, flash, redirect, render_template, request, session, url_for
+from flask_login import current_user, login_required, login_user, logout_user
+
 from app import db
 from app.auth import auth_blueprint as bp_auth
-import sqlalchemy as sqla
-from app.main.models import User, Student, Instructor, Course, CourseTaken
-from app.auth.auth_forms import LoginForm, StudentRegistrationForm, InstructorRegistrationForm, SSO_StudentRegistrationForm, SSO_InstructorRegistrationForm
-from flask_login import login_user, current_user, logout_user, login_required
-import identity.web
-import requests
-from flask_session import Session
+from app.auth.auth_forms import (
+    InstructorRegistrationForm,
+    LoginForm,
+    SSO_InstructorRegistrationForm,
+    SSO_StudentRegistrationForm,
+    StudentRegistrationForm,
+)
 from app.decorators import session_required
+from app.main.models import Course, CourseTaken, Instructor, Student, User
 from config import Config as appconfig
 
-ssoauth = identity.web.Auth(
-    session=session,
-    authority=appconfig.AUTHORITY,
-    client_id=appconfig.CLIENT_ID,
-    client_credential=appconfig.CLIENT_SECRET
-)
+ssoauth = None
+if appconfig.SSO_ENABLED:
+    ssoauth = identity.web.Auth(
+        session=session,
+        authority=appconfig.AUTHORITY,
+        client_id=appconfig.CLIENT_ID,
+        client_credential=appconfig.CLIENT_SECRET
+    )
+
+
+@bp_auth.before_request
+def check_sso_enabled():
+    if ssoauth is None and request.endpoint in (
+        'auth.login_sso', 'auth.auth_response',
+        'auth.student_register_sso', 'auth.instructor_register_sso'
+    ):
+        abort(404)
+
 
 @bp_auth.route('/student/studentregister', methods=['GET', 'POST'])
 def student_register():
@@ -81,6 +98,7 @@ def instructor_register():
 
     return render_template('instructor_register.html', form=irform)
 
+
 @bp_auth.route('/user/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
@@ -99,6 +117,7 @@ def login():
             if (user is None) or(user.get_password(lform.password.data) == False):
                 flash('Invalid username or password!')
                 return redirect(url_for('auth.login'))
+            session.pop('sso_login', None)
             login_user(user, remember=lform.remember_me.data)
             if current_user.user_type=='Student':
                 return redirect(url_for('main.student_index'))
@@ -107,12 +126,15 @@ def login():
 
     return render_template('login.html', form = lform)
 
+
 @bp_auth.route(appconfig.REDIRECT_PATH)
 def auth_response():
     result = ssoauth.complete_log_in(request.args)
     if "error" in result:
         return render_template("sso_error.html", result=result)
-    session['name'] = ssoauth.get_user()['name'] # useful while registering initially, when collected other info and user type
+    session['sso_login'] = True
+    # useful while registering initially, when collected other info and user type
+    session['name'] = ssoauth.get_user()['name']
     session['email'] = ssoauth.get_user()['preferred_username']
     username = ssoauth.get_user()['preferred_username'].split('@')[0]
     checkuser = db.session.scalars(sqla.select(User).where(User.username == username)).first()
@@ -125,11 +147,15 @@ def auth_response():
 
 @bp_auth.route('/user/login/sso')
 def login_sso():
-    return render_template('login_sso.html', **ssoauth.log_in(
-        scopes=appconfig.SCOPE, # Have user consent to scopes during log-in
-        redirect_uri=url_for("auth.auth_response", _external=True), # Optional. If present, this absolute URL must match your app's redirect_uri registered in Microsoft Entra admin center
-        prompt="select_account",  # Optional.
-        ))
+    return render_template(
+        'login_sso.html',
+        **ssoauth.log_in(
+            scopes=appconfig.SCOPE,  # Have user consent to scopes during log-in
+            # Optional. If present, this absolute URL must match your app's redirect_uri registered in Microsoft Entra admin center
+            redirect_uri=url_for("auth.auth_response", _external=True),
+            prompt="select_account",  # Optional.
+        )
+    )
 
 
 @bp_auth.route('/user/instructor/register/sso', methods=["GET", "POST"])
@@ -210,13 +236,8 @@ def student_register_sso():
 @bp_auth.route('/user/logout', methods=['GET'])
 @login_required
 def logout():
+    if ssoauth is not None and session.get('sso_login'):
+        ssoauth.log_out(url_for("main.index", _external=True))
     session.clear()
-    ssoauth.log_out(url_for("main.index", _external=True))
     logout_user()
     return redirect(url_for('auth.login'))
-
-
-
-
-
-

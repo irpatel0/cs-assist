@@ -1,2 +1,2 @@
 FLASK_APP=csassist.py
-FLASK_DEBUG=1
+FLASK_DEBUG=0

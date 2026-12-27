@@ -1,11 +1,28 @@
-from flask_wtf import FlaskForm
-from wtforms.validators import Length, DataRequired, Email, EqualTo, ValidationError, Regexp, NumberRange, Optional, InputRequired
-from wtforms import StringField, SubmitField, TextAreaField, PasswordField, BooleanField, IntegerField, FloatField, SelectMultipleField, SelectField, FieldList, FormField
-from wtforms_sqlalchemy.fields import QuerySelectField, QuerySelectMultipleField
-from wtforms.widgets import ListWidget, CheckboxInput
-from app import db
 import sqlalchemy as sqla
-from app.main.models import Student, User, Course
+from flask_wtf import FlaskForm
+from wtforms import (
+    BooleanField,
+    FieldList,
+    FloatField,
+    FormField,
+    PasswordField,
+    SelectField,
+    StringField,
+    SubmitField,
+)
+from wtforms.validators import (
+    DataRequired,
+    Email,
+    EqualTo,
+    InputRequired,
+    NumberRange,
+    ValidationError,
+)
+from wtforms_sqlalchemy.fields import QuerySelectField
+
+from app import db
+from app.main.models import Course, User
+
 
 class CourseForm(FlaskForm):
     course = QuerySelectField(
@@ -15,10 +32,16 @@ class CourseForm(FlaskForm):
         allow_blank=False,  # Ensures a valid choice is always selected
         validators=[DataRequired()],
     )
-    grade = SelectField('Grade earned in the course',choices = [('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('F', 'F'), ('NR', 'NR')], validators=[DataRequired()])
+    grade = SelectField(
+        'Grade earned in the course',
+        choices=[('A', 'A'), ('B', 'B'), ('C', 'C'), ('D', 'D'), ('F', 'F'), ('NR', 'NR')],
+        validators=[DataRequired()],
+    )
     sa_experience = BooleanField("Have you served as an SA for this course?")
     class Meta:
-        csrf = False 
+        csrf = False
+
+
 class StudentRegistrationForm(FlaskForm):
     first_name = StringField('First Name', validators=[DataRequired()])
     last_name = StringField('Last Name', validators=[DataRequired()])
@@ -28,13 +51,8 @@ class StudentRegistrationForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
     password2 = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
-    GPA = FloatField('GPA', validators=[InputRequired(message="Enter a valid GPA between 0 and 4.00"), NumberRange(0, 4)])
-    # courses_taught = QuerySelectMultipleField('Courses Taught',
-    #             query_factory = lambda: db.session.scalars(sqla.select(Course).order_by(Course.number)),
-    #             get_label = lambda theCourse : f"{theCourse.number} - {theCourse.title}",
-    #             widget=ListWidget(prefix_label=False),
-    #             option_widget=CheckboxInput()
-    # )
+    GPA = FloatField('GPA', validators=[InputRequired(
+        message="Enter a valid GPA between 0 and 4.00"), NumberRange(0, 4)])
     courses = FieldList(FormField(CourseForm), min_entries=1)
     graduation_date = StringField('Graduation Date', validators=[DataRequired()])
     submit = SubmitField('Register')
@@ -72,7 +90,7 @@ class StudentRegistrationForm(FlaskForm):
         student = db.session.scalars(query).first()
         if student is not None:
             raise ValidationError('the username already exists!')
-        
+
     def validate_graduation_date(self, graduation_date):
         if not str(graduation_date.data).isnumeric():
             raise ValidationError('Please enter valid graduation date with all numeric digits')
@@ -85,13 +103,6 @@ class SSO_StudentRegistrationForm(FlaskForm):
     phone = StringField('Phone Number', validators=[DataRequired()])
     GPA = FloatField('GPA',
                      validators=[InputRequired(message="Enter a valid GPA between 0 and 4.00"), NumberRange(0, 4)])
-    # courses_taught = QuerySelectMultipleField('Courses Taught',
-    #                                           query_factory=lambda: db.session.scalars(
-    #                                               sqla.select(Course).order_by(Course.number)),
-    #                                           get_label=lambda theCourse: f"{theCourse.number} - {theCourse.title}",
-    #                                           widget=ListWidget(prefix_label=False),
-    #                                           option_widget=CheckboxInput()
-    #                                           )
     courses = FieldList(FormField(CourseForm), min_entries=1)
     graduation_date = StringField('Graduation Date', validators=[DataRequired()])
     submit = SubmitField('Proceed')
@@ -167,6 +178,7 @@ class InstructorRegistrationForm(FlaskForm):
         instructor = db.session.scalars(query).first()
         if instructor is not None:
             raise ValidationError('the username already exists!')
+
 
 class SSO_InstructorRegistrationForm(FlaskForm):
     wpi_id = StringField('WPI ID', validators=[DataRequired()])

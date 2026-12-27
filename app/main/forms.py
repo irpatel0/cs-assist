@@ -1,12 +1,26 @@
-from flask_wtf import FlaskForm
-from app import db
 import sqlalchemy as sqla
-from wtforms.validators import Length, DataRequired, Email, EqualTo, ValidationError, Regexp, NumberRange, InputRequired
-from wtforms import StringField, SubmitField, TextAreaField, PasswordField, BooleanField, IntegerField, FloatField, SelectMultipleField, SelectField
-from wtforms_sqlalchemy.fields import QuerySelectField, QuerySelectMultipleField
-from wtforms.widgets import ListWidget, CheckboxInput
-from app.main.models import Student, User, Course
 from flask_login import current_user
+from flask_wtf import FlaskForm
+from wtforms import (
+    FloatField,
+    PasswordField,
+    StringField,
+    SubmitField,
+)
+from wtforms.validators import (
+    DataRequired,
+    Email,
+    EqualTo,
+    InputRequired,
+    NumberRange,
+    ValidationError,
+)
+from wtforms.widgets import CheckboxInput, ListWidget
+from wtforms_sqlalchemy.fields import QuerySelectMultipleField
+
+from app import db
+from app.main.models import Course, User
+
 
 class StudentEditForm(FlaskForm):
     first_name = StringField('First Name', validators=[DataRequired()], render_kw={'readonly': True})
@@ -16,7 +30,8 @@ class StudentEditForm(FlaskForm):
     phone = StringField('Phone Number', validators=[DataRequired()], render_kw={'readonly': True})
     password = PasswordField('Password', validators=[DataRequired()])
     password2 = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
-    GPA = FloatField('GPA', validators=[InputRequired(message="Enter a valid GPA between 0 and 4.00"), NumberRange(0, 4)], render_kw={'readonly': True})
+    GPA = FloatField('GPA', validators=[InputRequired(
+        message="Enter a valid GPA between 0 and 4.00"), NumberRange(0, 4)], render_kw={'readonly': True})
     courses_taught = QuerySelectMultipleField('Courses Taught',
                                               query_factory=lambda: db.session.scalars(
                                                   sqla.select(Course).order_by(Course.number)),
@@ -63,6 +78,7 @@ class StudentEditForm(FlaskForm):
             raise ValidationError('Please enter valid graduation date with all numeric digits')
         if len(str(graduation_date.data)) != 4:
             raise ValidationError('Please enter valid graduation date with 4 digit year')
+
 
 class InstructorEditForm(FlaskForm):
     first_name = StringField('First Name', validators=[DataRequired()], render_kw={'readonly': True})

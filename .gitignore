@@ -125,6 +125,15 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+.DS_Store
+Thumbs.db
 .venv
 env/
 venv/

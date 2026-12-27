@@ -1,6 +1,6 @@
 # Project Design Document
 
-## Your Project Title: CSAssist
+## CSAssist
 --------
 Prepared by:
 
@@ -10,7 +10,7 @@ Prepared by:
 * `Jake Grier`,`WPI`
 ---
 
-**Course** : CS 3733 - Software Engineering 
+**Course** : CS 3733 - Software Engineering
 
 **Instructor**: Sakire Arslan Ay
 
@@ -19,11 +19,11 @@ Prepared by:
 ## Table of Contents
 - [1. Introduction](#1-introduction)
 - [2. Software Design](#2-software-design)
-    - [2.1 Database Model](#21-model)
+    - [2.1 Database Model](#21-database-model)
     - [2.2 Subsystems and Interfaces](#22-subsystems-and-interfaces)
     - [2.2.1 Overview](#221-overview)
     - [2.2.2 Interfaces](#222-interfaces)
-    - [2.3 User Interface Design](#23-view-and-user-interface-design)
+    - [2.3 User Interface Design](#23-user-interface-design)
 - [3. References](#3-references)
 
 <a name="revision-history"> </a>
@@ -47,7 +47,7 @@ This Design Document aims to explain software design of CSAssist web application
 1. Database Model
 2. Subsystems and Interfaces
 3. Subsystem Routes
-4. User Interfaces 
+4. User Interfaces
 
 The database model provides information about the tables involved, fields in each table, foreign and primary keys, any association table, and multiplicity and interactions between tables.
 The subsystem and interfaces provide information on how the web application is divided into different components and any dependencies between components. The subsystem is designed to have low coupling and high cohesion.
@@ -101,7 +101,7 @@ The subsystem routes gives information about the routes, decorator functions and
     * SA_experience: a boolean, true if the course required a student with prior SA experience
     * course_section: a relationship between Position and CourseSection, one-to-many, represents the Course that this position belongs to
     * Position will have a relationship with Course, to show the course that the position is associated with
-6. Application  
+6. Application
    * This model holds the information for applications created by students
    * This has a relationship with Student, which represents the student who created the Application
    * Has a relationship with Position, which represents the position the application is for
@@ -113,7 +113,7 @@ The subsystem routes gives information about the routes, decorator functions and
    * An interjection table between Course and Student, represents the students who have taken a course, and the courses a student has taken
 
 
-<kbd>      
+<kbd>
       <img src="images/UML.png">
   </kbd>
 
@@ -124,10 +124,10 @@ The subsystem routes gives information about the routes, decorator functions and
 #### Subsystem Overview
 The subsystems involved in this web application are:
 1. Main - handles homepage/index page for both the user roles: Student and Instructor
-2. Auth - handles the login, logout, registering Student and Instructor profile, and authentication logic for both users roles Student and Instructor and redirects accordingly. 
+2. Auth - handles the login, logout, registering Student and Instructor profile, and authentication logic for both users roles Student and Instructor and redirects accordingly.
 3. Errors - displays error templates when some part of the app fails.
-4. Student - handles all the operations for a Student user like applying for SA position, viewing open positions, providing recommendations, and application management. 
-5. Instructor - handles all the operations for a Instructor user like creating course section and SA position, application management, and viewing student.  
+4. Student - handles all the operations for a Student user like applying for SA position, viewing open positions, providing recommendations, and application management.
+5. Instructor - handles all the operations for a Instructor user like creating course section and SA position, application management, and viewing student.
 
 All the subsystems fit together as the flow starts from Auth for logging-in, then Main for homepage, then Student or Instructor subsystem to handle main parts of the web app, finally Auth again manages logout. All the subsystems can throw errors through Error subsystem.
 
@@ -142,7 +142,7 @@ All the subsystems fit together as the flow starts from Auth for logging-in, the
 
 |   | Methods           | URL Path                                | Description                                                                                     |
 |:--|:------------------|:----------------------------------------|:------------------------------------------------------------------------------------------------|
-|1. |view_positions()   | /positions                              | Student can view open positions for SA                                                          
+|1. |view_positions()   | /positions                              | Student can view open positions for SA
 |2. |view_recommend()   | /positions/recommendations              | Students can view recommended positions to apply for based on their credentials                 |
 |3. |view_SA_details()  | /positions/<position_id>/details        | Students can check the details of each SA position based on position id                         |
 |4. |check_app_status() | /applications/<application_id>/status   | Students can check status of submitted SA application(s) based on application id                |
@@ -188,74 +188,73 @@ All the subsystems fit together as the flow starts from Auth for logging-in, the
 | 2. | internal_error()  | /500     | Displays 500 error template                                         |
 
 
-
-### 2.3 User Interface Design 
+### 2.3 User Interface Design
 
 1. Student sign in page<br>This page includes a form for students to sign into their account, a button to switch to instructor sign in, and a button to register.<br>
 User story: 1
-  <kbd>      
+  <kbd>
       <img src="images/StudentSignIn1.png">
   </kbd>
 
 2. Instructor sign in page<br>This page includes a form for instructors to sign in, a button to switch to student sign in page, and a button to register.<br>
 User story: 2
-  <kbd>      
+  <kbd>
       <img src="images/InstructorSignIn1.png">
   </kbd>
 
 3. Student create account page<br>This page includes a form for a student to create an account and register, and a button to switch to the sign in page.<br>
 User story: 3
-  <kbd>      
+  <kbd>
       <img src="images/CreateStudent1.png">
   </kbd>
 
 4. Instructor create account page<br>This page includes a form for a professor to create an account and register, and a button to switch to the sign in page.<br>
 User story: 4
-  <kbd>      
+  <kbd>
       <img src="images/CreateInstructor1.png">
   </kbd>
 
 5. Add course section pages<br>This page includes a form for professors to add course sections, and a logout button.<br>
 User Story: 9
-  <kbd>      
+  <kbd>
       <img src="images/AddCourseSections.png">
   </kbd>
 
 6. View Open SA Positions page<br>This page includes three secions to display the three recomended levels for the open sa positions. It also has a logout button.<br>
 User Story: 5, 6, 7
-  <kbd>      
+  <kbd>
       <img src="images/CS3733_TeamProject1_3and4student.png">
   </kbd>
 
 7. Apply for SA Position page<br> This page includes a form for students to submit their application to open sa positions. It also has a logout button<br>
 User Story: 8
-  <kbd>      
+  <kbd>
       <img src="images/ApplyForSAPosition.png">
   </kbd>
 
 8. View application status page<br> This page allows students to view the status of all their applications and gives the option to withdraw. It also includes a logout button.<br>
 User Story: 13, 14
-  <kbd>      
+  <kbd>
       <img src="images/CS3733_TeamProject1_6%267student.png">
   </kbd>
 
 9. Create SA Position page<br>This page includes a form for instructors to create sa positions.<br>
 User Story: 10, 12
-  <kbd>      
+  <kbd>
       <img src="images/CS3733_TeamProject1_5instructor.png">
   </kbd>
 
 10. View Student Qualifications<br> This page displays a selected students qualifications to an instructor<br>
 User Story: 11
-  <kbd>      
+  <kbd>
       <img src="images/ViewStudentQualifications.png">
   </kbd>
 
 
 # 3. References
 
-1. Draw.io - free flowchart maker and diagrams online. Flowchart Maker & Online Diagram Software. (n.d.). https://app.diagrams.net/ 
-2. Gupta, L. (2023, November 4). REST API URI naming conventions and best practices. REST API Tutorial. https://restfulapi.net/resource-naming/ 
-3. Pethiyagoda, N. (2022, September 26). REST API naming conventions and best practices. Medium. https://medium.com/@nadinCodeHat/rest-api-naming-conventions-and-best-practices-1c4e781eb6a5 
+1. Draw.io - free flowchart maker and diagrams online. Flowchart Maker & Online Diagram Software. (n.d.). https://app.diagrams.net/
+2. Gupta, L. (2023, November 4). REST API URI naming conventions and best practices. REST API Tutorial. https://restfulapi.net/resource-naming/
+3. Pethiyagoda, N. (2022, September 26). REST API naming conventions and best practices. Medium. https://medium.com/@nadinCodeHat/rest-api-naming-conventions-and-best-practices-1c4e781eb6a5
 
 ----

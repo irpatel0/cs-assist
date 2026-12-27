@@ -1,12 +1,13 @@
 import os
-from dotenv import load_dotenv
+import secrets
 
 basedir = os.path.abspath(os.path.dirname(__file__))
 
 
 class Config(object):
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'secret-key'
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
+    DATABASE_URL = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_DATABASE_URI = DATABASE_URL or \
         'sqlite:///' + os.path.join(basedir, 'csassist.db')
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     ROOT_PATH = basedir
@@ -25,6 +26,7 @@ class Config(object):
     # Application's generated client secret: never check this into source control!
     CLIENT_SECRET = os.getenv("CLIENT_SECRET")
 
+    SSO_ENABLED = all([AUTHORITY, CLIENT_ID, CLIENT_SECRET])
     REDIRECT_PATH = "/getAToken"  # Used for forming an absolute URL to your redirect URI.
 
     ENDPOINT = 'https://graph.microsoft.com/v1.0/me'

@@ -4,12 +4,12 @@
 
 {% block content %}
 
-   <!-- Display everything in courses -->
+
    <div style="min-height: 80vh;">
     <h1>Instructor Page</h1>
     <div class="indexHeader">
    <h4 style="text-align: center;">Closed Course Sections</h4>
-    
+
         <hr class="mb-4">
 </div>
 
@@ -19,11 +19,11 @@
    {% if course.position is not none and course.position.num_Assigned == course.position.num_SAs %}
        <li>
            {{course}}
-           <!-- {{course.position.num_Assigned == course.position.num_SAs}} -->
+
            <div>
                <button class = "btn btn-outline-dark"  id = "button-{{course.id}}" onclick="showInfo({{course.id}})">View Details</button>
                {%if course.hasPosition()%}
-                   {% if course.position.num_Assigned != course.position.num_SAs %} <!-- doesn't accept if just ==, wants == -1 once max applicants reached -->
+                   {% if course.position.num_Assigned != course.position.num_SAs %}
                         <button class="btn btn-outline-primary" id="view-applicants-{{course.position.id}}" onclick="get_applicants({{course.position.id}})">View Applicants</button>
                    {%else%}
                        <a href="#" class = "btn btn-success">Filled</a>
@@ -34,8 +34,8 @@
            </div>
        </li>
        <div>
-        <div> Student Assistants: </div> 
-        {% for assignedStudent in course.get_assignedStudents() %}
+        <div> Student Assistants: </div>
+        {% for assignedStudent in assigned[course.id] %}
             &nbsp; <a href="{{url_for('instructor.student_profile', student_id = assignedStudent.id)}}" class="btn-info">{{ assignedStudent.firstname + " " + assignedStudent.lastname }}</a>
             <br>
         {% endfor %}
@@ -113,10 +113,9 @@
                 throw new Error('Response status: $(response.status)');
             }
             const json = await response.json();
-            console.log(json);
             fill_applications(position_id, json);
             } catch (error) {
-                console.log(error.message);
+                console.error(error.message);
             }
        }
 
@@ -178,19 +177,19 @@
                    td9b.setAttribute('href', reject_url)
                    td9a.addEventListener('click', () => { window.location.href = assign_url; });
                    td9b.addEventListener('click', () => { window.location.href = reject_url; });
-                   td9a.textContent = 'Assign'; 
+                   td9a.textContent = 'Assign';
                    td9b.textContent = 'Reject';
                    if (data[i]['status'] === 'Rejected'){
                         td9a.setAttribute('disabled', 'disabled');
                         td9b.setAttribute('disabled', 'disabled');
-                   } 
+                   }
                    if (data[i]['availability'] === 'Assigned'){
                        td9a.setAttribute('disabled', 'disabled');
                        td9b.setAttribute('disabled', 'disabled');
                    }
-                   td9a.style.marginRight = '12px'; 
+                   td9a.style.marginRight = '12px';
                    td9.appendChild(td9a);
-                   td9.appendChild(td9b); 
+                   td9.appendChild(td9b);
                    tr.appendChild(td9);
 
                    table.appendChild(tr);

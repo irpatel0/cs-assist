@@ -1,11 +1,13 @@
-from flask import render_template, flash, redirect, url_for, request, jsonify
 import sqlalchemy as sqla
-from app import db
-from app.main import main_blueprint as bp_main
+from flask import flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
+from sqlalchemy.orm import joinedload
+
+from app import db
 from app.decorators import role_required
-from app.main.models import Course, Position,  CourseSection
-from app.main.forms import StudentEditForm, InstructorEditForm
+from app.main import main_blueprint as bp_main
+from app.main.forms import InstructorEditForm, StudentEditForm
+from app.main.models import Course, CourseSection, Position
 
 
 @bp_main.route('/', methods=['GET'])
@@ -14,27 +16,43 @@ from app.main.forms import StudentEditForm, InstructorEditForm
 def index():
     return redirect(url_for('auth.login'))
 
+
 @bp_main.route('/student_index', methods=['GET'])
 @login_required
 @role_required('Student')
 def student_index():
-    positions = db.session.scalars(sqla.select(Position).order_by(Position.timestamp.desc())).all()
-    applied_positions = {position.id for position in positions if current_user.applied_to(position.id)}
+    query = (
+        sqla.select(Position)
+        .options(joinedload(Position.course_section).joinedload(CourseSection.course))
+        .order_by(Position.timestamp.desc())
+    )
+    positions = db.session.scalars(query).all()
+    applications = db.session.scalars(current_user.student_applications.select())
+    applied_positions = {application.position_id: application for application in applications}
+    taught_ids = {course.id for course in current_user.get_taught()}
+    grades = {record.course_id: record.grade for record in current_user.get_taken()}
+    scores = {position: position.recommendation_score(current_user, taught_ids, grades) for position in positions}
     recommended_positions = sorted(
-        [position for position in positions if position.recommendation_score(current_user) > 7],
-        key=lambda position: position.recommendation_score(current_user),
-        reverse=True
+        (position for position in positions if scores[position] > 7),
+        key=scores.get,
+        reverse=True,
     )
 
-    return render_template('student_index.html', positions = positions, applied=applied_positions, recommended = recommended_positions)
+    return render_template(
+        'student_index.html',
+        positions=positions,
+        applied=applied_positions,
+        recommended=recommended_positions,
+    )
+
 
 @bp_main.route('/instructor_index', methods=['GET'])
 @login_required
 @role_required('Instructor')
 def instructor_index():
-    coursesections = db.session.query(CourseSection).where(CourseSection.instructor_id == current_user.id).all()
-    positions = db.session.query(Position).all()
-    return render_template('instructor_index.html', positions = positions, coursesections = coursesections)
+    sections, assigned = CourseSection.for_instructor(current_user.id)
+    return render_template('instructor_index.html', coursesections=sections, assigned=assigned)
+
 
 @bp_main.route('/user/student/editprofile', methods=['GET', 'POST'])
 @login_required
@@ -73,6 +91,7 @@ def student_edit_profile():
         pass
     return render_template('student_edit_profile.html', eform=eform)
 
+
 @bp_main.route('/user/instructor/editprofile', methods=['GET', 'POST'])
 @login_required
 @role_required('Instructor')
@@ -99,6 +118,7 @@ def instructor_edit_profile():
     else:
         pass
     return render_template('instructor_edit_profile.html', eform=eform)
+
 
 @bp_main.route('/courses', methods=['GET'])
 def get_courses():
